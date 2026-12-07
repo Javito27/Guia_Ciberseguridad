@@ -1,0 +1,129 @@
+Es un analizador de protocolos (sniffer) de código abierto y gratuito, que captura el tráfico de red que pasa por una interfaz (Ethernet, Wi-Fi, loopback...) y lo muestra paquete a paquete, desglosado por capas y protocolos, para poder analizarlo en detalle. 
+
+Es la herramienta de referencia para diagnóstico de redes, análisis forense, aprendizaje de protocolos y pentesting.
+
+💡 Como se divide la interfaz
+
+    1️⃣ Lista de paquetes (arriba): una fila por paquete, con estas columnas:
+
+        · No.: número de paquete
+        · Time: momento de la captura
+        · Source / Destination: IP (o MAC) de origen y destino
+        · Protocol: TCP, UDP, HTTP, DNS, TLS, ARP, ICMP...
+        · Length: tamaño en bytes
+        · Info: resumen del contenido (por ejemplo GET /index.html o SYN, ACK)
+
+    2️⃣ Detalle del paquete (centro): el paquete desglosado por capas del modelo OSI: 
+
+        Frame → Ethernet → IP → TCP/UDP → aplicación (HTTP, DNS...). Puedes expandir cada campo.
+
+    3️⃣ Bytes en bruto (abajo): el contenido en hexadecimal y ASCII.
+
+🎨 Colores por defecto
+
+    · Verde claro: TCP/HTTP
+    · Azul claro: UDP/DNS
+    · Negro con letras rojas: errores o problemas TCP (retransmisiones, paquetes duplicados)
+    · Morado: otros TCP especiales
+
+🕵 ¿Que se puede encontrar en una captura?
+
+    · El handshake TCP (SYN, SYN-ACK, ACK)
+    · Consultas y respuestas DNS
+    · Peticiones HTTP en claro, incluyendo credenciales, cookies y formularios
+    · Sesiones FTP, Telnet, SMTP, POP3 en texto plano
+    · Peticiones ARP (útil para detectar ARP spoofing)
+    · Escaneos de puertos (muchos SYN a puertos distintos)
+    · Tráfico TLS (se ve el handshake, pero no el contenido cifrado salvo que tengas las claves)
+    · Archivos transferidos que se pueden extraer
+
+🔽 Tipos de filtros usados
+
+    ➡️ Filtros de captura (BPF): Se aplican antes de capturar y limitan lo que se guarda. Sintaxis tipo tcpdump.
+
+          Filtro                 Para qué sirve
+        -------------------------------------------------------------------
+          host 192.168.1.10   |  Solo tráfico de/hacia esa IP
+          net 192.168.1.0/24  |  Tráfico de una red
+          port 80             |  Solo ese puerto
+          tcp / udp / icmp    |  Solo ese protocolo
+          src host 10.0.0.5   |  Solo con ese origen
+          not port 22         |  Excluir SSH (útil si capturas por SSH)
+        -------------------------------------------------------------------
+
+    ➡️ Filtros de Visualización: Se aplican después, sobre lo ya capturado. Son los más usados.
+
+        Por dirección y puerto:
+
+              Filtro                         |  Para qué sirve
+            ----------------------------------------------------------------------------
+              ip.addr == 192.168.1.10        |  Tráfico con esa IP (origen o destino)
+              ip.src == 10.0.0.5             |  Solo origen
+              ip.dst == 10.0.0.5             |  Solo destino
+              tcp.port == 443                |  Tráfico TCP del puerto 443
+              udp.port == 53                 |  Tráfico UDP del puerto 53
+              eth.addr == aa:bb:cc:dd:ee:ff  |  Por MAC
+            ----------------------------------------------------------------------------
+
+        Por protocolo:
+
+              Filtro             Para qué sirve
+            ----------------------------------------------------
+              http            |  Solo HTTP
+              dns             |  Solo DNS
+              tls             |  Solo TLS
+              arp             |  Solo ARP
+              icmp            |  Pings y mensajes ICMP
+              ftp, smtp, ssh  |  Esos protocolos
+            ----------------------------------------------------
+
+        Para análisis y seguridad:
+
+              Filtro                                    |  Para qué sirve
+            -------------------------------------------------------------------------------------------
+              http.request.method == "POST"             |  Peticiones POST (formularios, logins)
+              http.request.uri contains "login"         |  URLs que contienen “login�?
+              http contains "password"                  |  Paquetes HTTP con esa palabra
+              dns.qry.name contains "ejemplo"           |  Consultas DNS a un dominio
+              tcp.flags.syn == 1 && tcp.flags.ack == 0  |  Solo SYN iniciales (detectar escaneos)
+              tcp.analysis.retransmission               |  Retransmisiones (problemas de red)
+              tcp.analysis.flags                        |  Cualquier anomalía TCP
+              frame contains "texto"                    |  Buscar texto en cualquier paquete
+              arp.duplicate-address-detected            |  Posible ARP spoofing
+              http.response.code == 404                 |  Respuestas 404
+            -------------------------------------------------------------------------------------------
+
+⌨️ Operadores:
+
+    && o and, || o or, ! o not
+    ==, !=, >, <, contains, matches (regex)
+
+✨ Funciones útiles del menú
+
+    · Follow TCP Stream (clic derecho sobre un paquete): reconstruye toda la conversación, ideal para ver credenciales o datos en claro.
+    · Statistics → Conversations / Endpoints: quién habla con quién y cuánto.
+    · Statistics → Protocol Hierarchy: distribución de protocolos.
+    · Statistics → I/O Graphs: tráfico a lo largo del tiempo.
+    · File → Export Objects → HTTP: extraer archivos descargados.
+    · Edit → Find Packet: buscar por cadena, hex o filtro.
+    · TLS → Pre-Master-Secret log: descifrar TLS si dispones del fichero de claves (SSLKEYLOGFILE).
+
+>_ Versión en línea de comandos
+
+      Comando                                                       Definición
+    -------------------------------------------------------------------------------------------------------
+      tshark -D                                                  |  Listar interfaces
+      tshark -i eth0                                             |  Capturar en eth0
+      tshark -i eth0 -f "port 80"                                |  Con filtro de captura
+      tshark -i eth0 -w captura.pcap                             |  Guardar en archivo
+      tshark -r captura.pcap                                     |  Leer un archivo
+      tshark -r captura.pcap -Y "http"                           |  Aplicar filtro de visualización
+      tshark -r captura.pcap -Y "dns" -T fields -e dns.qry.name  |  Extraer solo campos concretos
+    -------------------------------------------------------------------------------------------------------
+
+        -i: interfaz
+        -f: filtro de captura
+        -Y: filtro de visualización
+        -w: escribir a archivo
+        -r: leer archivo
+        -T fields -e: mostrar solo campos concretos

@@ -2,7 +2,7 @@ APPS
 
 	Downloader
 	Kodi 21.3
-	Urban_UPN (permitir navegador para gratis) 
+	Urban_VPN (permitir navegador para gratis) 
 
 --------------------------------------------------------------------------------
 
@@ -103,8 +103,8 @@ COMANDOS EN EL FIRESTICK
 6. 🖥️ Información del dispositivo y pantalla
 
 	 Comando | Para qué sirve |
-	-------------------------------------------------------------------------------------------------------------------------------------------------------
+	-----------------------------------------------------------------------------------------------------------------------------------------------------
 	 `getprop ro.product.model`          | Muestra el modelo del dispositivo. 
 	 `getprop ro.build.version.release`  | Muestra la versión base de Android. 
 	 `scrcpy`                            | Permite visualizar y controlar la pantalla del Firestick desde Windows, cuando el dispositivo es compatible. 
-	-------------------------------------------------------------------------------------------------------------------------------------------------------
+	-----------------------------------------------------------------------------------------------------------------------------------------------------

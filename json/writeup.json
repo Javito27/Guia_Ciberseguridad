@@ -1,5 +1,14 @@
 {
 
+"Sherlocks": "Sherlocks",  
+
+    "brutus": {
+        "titulo": "Brutus"
+    },
+    "electricBreeze": {
+        "titulo": "ElectricBreeze-1"
+    },
+
 "HTB": "HTB",  
 
     "lame": {
@@ -26,17 +35,56 @@
     "forest": {
         "titulo": "Forest (Windows)"
     },
+    "remote": {
+        "titulo": "Remote (Windows)"
+    },
+    "twoMillion": {
+        "titulo": "Two Million (Linux)"
+    },
+    "doubleTake": {
+        "titulo": "DoubleTake (Linux)"
+    },
+    "active": {
+        "titulo": "Active (Windows)"
+    },
+    "openAdmin": {
+        "titulo": "OpenAdmin (Linux)"
+    },
+    "sau": {
+        "titulo": "Sau (Linux)"
+    },
+    "knife": {
+        "titulo": "Knife (Linux)"
+    },
+    "sauna": {
+        "titulo": "Sauna (Windows)"
+    },
+    "keeper": {
+        "titulo": "Keeper (Linux)"
+    },
+
+
+
+
+
+
+
+
+
     "touch": {
         "titulo": "Touch (Windows)"
     },
-
+    
 "DockerLabs": "DockerLabs",  
 
-    "analyst": {
+    "dl_analyst": {
         "titulo": "Analyst"
     },
-    "injection": {
+    "dl_injection": {
         "titulo": "Injection"
+    },
+    "dl_red": {
+        "titulo": "Red"
     },
 
 "PortSwigger": "PortSwigger",  

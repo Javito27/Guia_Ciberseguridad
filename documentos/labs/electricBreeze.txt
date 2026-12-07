@@ -1,0 +1,62 @@
+Tu equipo de seguridad debe estar siempre al día y al tanto de las amenazas que afectan a las organizaciones de tu sector. Al comenzar tu trayectoria como becario/a de Inteligencia de Amenazas, con cierta experiencia en un SOC, tu responsable te ha asignado una tarea para poner a prueba tus habilidades de investigación y tu capacidad para utilizar eficazmente el marco MITRE ATT&CK.
+
+    · Realiza una investigación exhaustiva sobre Volt Typhoon.
+    · Utilice el marco MITRE ATT&CK para transformar el comportamiento y las tácticas del adversario en información útil para la toma de decisiones.
+
+Impresiona a tu jefe con tu evaluación, demostrando tu pasión por la inteligencia sobre amenazas.
+
+1️⃣ Según las fuentes de MITRE, ¿desde cuándo está activo el Volt Typhoon?
+
+    2021
+
+2️⃣ MITRE identifica dos técnicas de extracción de credenciales del sistema operativo utilizadas por Volt Typhoon. Una de ellas es el acceso a la memoria LSASS (T1003.001). ¿Cuál es el identificador de ataque para la otra técnica?
+
+    T1003.003
+
+3️⃣ ¿A qué base de datos se dirige la técnica de extracción de credenciales mencionada anteriormente?
+
+    Active Directory
+
+4️⃣ ¿Qué subárbol del registro necesita el atacante para descifrar la base de datos objetivo?
+
+    SYSTEM
+
+5️⃣ Durante la campaña de junio de 2024, se observó que un adversario utilizaba una vulnerabilidad de día cero contra Versa Director. ¿Cuál es el nombre del software/malware utilizado?
+
+    VersaMem
+
+6️⃣ Según el componente de software del servidor, ¿qué tipo de malware se observó?
+
+    web shell
+
+7️⃣ ¿De dónde obtuvo el malware las credenciales?
+
+    /tmp/.temp.data
+
+8️⃣ Según la referencia de MITRE, un artículo de Lumen/Black Lotus Labs (Taking The Crossroads: The Versa Director Zero-Day Exploitaiton.), ¿cuál era el nombre del archivo de la primera versión de malware analizada en VirusTotal?
+
+    VersaTest.png
+
+9️⃣ ¿Cuál es el hash SHA256 del archivo?
+
+    4bcedac20a75e8f8833f4725adfc87577c32990c3783bf6c743f14599a176c37
+
+1️⃣0️⃣ According to VirusTotal, what is the file type of the malware?
+
+    JAR
+
+1️⃣1️⃣ ¿Cuál es el valor de 'Creado por' en el manifiesto del archivo según VirusTotal?
+
+    Apache Maven 3.6.0
+
+1️⃣2️⃣ ¿Cuál es el identificador CVE asociado a este malware y a esta vulnerabilidad?
+
+    CVE-2024-39717
+
+1️⃣3️⃣ Según el documento de CISA (https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf) al que hace referencia MITRE, ¿cuál es la estrategia principal que utiliza Volt Typhoon para evadir las defensas?
+
+    LOTL
+
+1️⃣4️⃣ En el documento de CISA, ¿qué nombre de archivo está asociado con el comando que Volt Typhoon podría utilizar para analizar los patrones de inicio de sesión?
+
+    C:\users\public\documents\user.dat

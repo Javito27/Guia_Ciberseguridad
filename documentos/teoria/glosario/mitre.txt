@@ -43,6 +43,7 @@ Es una base de conocimiento pública que cataloga cómo actúan los atacantes re
     · T1566.001: Spearphishing Attachment (subtécnica)
     · T1059.001: Command and Scripting Interpreter: PowerShell
     · T1003.001: OS Credential Dumping: LSASS Memory
+    · T1136.001: Persistence > Create Account > Local Account
 
 🛠️ Herramientas relacionadas: 
 

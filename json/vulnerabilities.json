@@ -1,5 +1,36 @@
 {
+
+"Tipos": "Vulnerabilidades",  
+
+    "ssrf": {
+        "titulo": "Server-Side Request Forgery (SSRF)"
+    },
+    "uOSci": {
+        "titulo": "Unauthenticated OS Command Injection"
+    },
+
+"CVEs": "CVEs",  
+
+    "2026-41567": {
+        "titulo": "Contenedores Moby y Docker Engine"
+    },
+    "2023-27163": {
+        "titulo": "Falsificación de Solicitudes del Lado del Servidor (SSRF)"
+    },
+    "2026-123158": {
+        "titulo": "Bypass de autenticación por contraseña"
+    },
+    "2023-0386": {
+        "titulo": "Escalamiento de privilegios local en el subsistema OverlayFS"
+    },
+    "2023-26604": {
+        "titulo": "Escalamiento de privilegios local en el paquete systemd"
+    },
+
+"IDOR": "IDOR", 
+
     "idor": {
         "titulo": "Insecure Direct Object Reference (IDOR)"
     }
+
 }

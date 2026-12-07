@@ -1,0 +1,60 @@
+Se descargan dos ficheros (.tar y .sh)
+
+Para ejecutarlo, en el mismo directorio donde se encuentran los ficheros, se abre una terminal y se ejecuta el siguiente comando:
+
+	sudo bash auto_deploy.sh nombre_maquina.tar
+
+Entonces se generará una IP con la cual podremos trabajar y explotarla. 
+
+El objetivo es vulnerarla y obtener unas series de flags. 
+
+-------------------------------------------------------------------
+
+    IP > 172.17.0.2
+
+1️⃣ Hacer una enumeración de los puertos
+
+    sudo nmap -sVC 172.17.0.2 -Pn 
+
+        22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.18 (Ubuntu Linux; protocol 2.0)
+        | ssh-hostkey: 
+        |   256 ac:78:7d:bb:b3:6b:8a:e5:15:f2:b3:f7:94:ab:93:61 (ECDSA)
+        |_  256 05:05:5d:da:f2:61:4a:86:8b:68:a1:72:fa:70:67:39 (ED25519)
+        80/tcp open  http    Apache httpd 2.4.52 ((Ubuntu))
+        |_http-title: Central Teletonica - Dockerlabs
+        |_http-server-header: Apache/2.4.52 (Ubuntu)
+
+2️⃣ Introducimos la IP en el navegador
+
+    Nos devuelve un título 'red ningunsistemaesseguro' y una imagen.
+
+3️⃣ Enumeramos para encontrar directorios que nos puedan ser útiles
+
+    gobuster dir -u http://172.17.0.2 -w /usr/share/wordlists/dirb/common.txt
+
+    · No se encuentra resultados útiles.
+
+4️⃣ Se intenta generar un .pcap para poder ver luego en wireshark
+
+    · Comando para que se ejecute algún script de escucha
+
+        sudo tcpdump -i docker0 host 172.17.0.2 -w captura.pcap
+
+    · En otra terminar ejecutamos tráfico para confirmar que funciona 
+
+        curl http://172.17.0.2/
+
+    · En el mismo directorio, ejecutamos el siguiente comando para comprobar que está aumentando el ficheros
+
+        ls -lh captura.pcap
+
+5️⃣ Abrir el fichero .pcap en wireshark
+
+6️⃣ 
+
+
+
+ 7️⃣ 8️⃣ 9️⃣ 🔟
+
+
+0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 
